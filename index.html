@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine Fórum</title>
+    <!-- Tailwind CSS CDN para um design moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte moderna */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212; /* Fundo escuro de cinema */
+            color: #E0E0E0; /* Texto claro */
+        }
+        /* Estilo para garantir o scroll-snap suave do carrossel */
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            overflow-x: scroll;
+        }
+        .carousel-item {
+            scroll-snap-align: center;
+            flex: 0 0 100%; /* Garante que cada item ocupe 100% da largura visível */
+            transition: transform 0.5s ease-in-out;
+        }
+        /* Cor de destaque (Vermelho/Ouro) */
+        .highlight {
+            color: #E50914;
+        }
+        /* Classe para manter o corpo fixo quando o modal estiver aberto */
+        .modal-open {
+            overflow: hidden;
+        }
+        /* Estilo para a caixa do modal */
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- CABEÇALHO E NAVEGAÇÃO -->
+    <header class="bg-black shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
+            <!-- Espaço para Logo e Título -->
+            <div class="flex items-center space-x-4">
+                <!-- LOGO INSERIDA AQUI (do arquivo de upload) -->
+                <img src="uploaded:Cine Fórum.png-55874a44-c634-4a4c-b8e5-b440857a8ea8" alt="Logo Cine Fórum" class="h-12 w-12 object-contain rounded-full border-2 border-red-600 p-0.5">
+                <div id="logo-placeholder" class="text-3xl font-bold tracking-wider highlight">
+                    Cine Fórum
+                </div>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <nav class="mt-4 md:mt-0">
+                <ul class="flex space-x-6 text-lg font-medium">
+                    <li><a href="#filmes" class="hover:text-red-500 transition duration-300 p-2 rounded-md">Posts dos filmes do momento</a></li>
+                    <li><a href="#pipocas" class="hover:text-red-500 transition duration-300 p-2 rounded-md">Baldes de Pipoca</a></li>
+                    <li><a href="#trailers" class="hover:text-red-500 transition duration-300 p-2 rounded-md">Trailers</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow">
+
+        <!-- Seção: Posts dos filmes do momento (Carrossel) -->
+        <section id="filmes" class="py-16 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center mb-10 highlight">🎬 Filmes do Momento</h2>
+                
+                <div class="relative">
+                    
+                    <!-- Container do Carrossel (Visor) -->
+                    <div id="carousel-container" class="carousel-container flex overflow-hidden w-full rounded-xl shadow-2xl">
+                        
+                        <!-- Slide 1: Kimetsu no Yaiba -->
+                        <div class="carousel-item p-8 bg-gray-800 flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8"
+                             data-filme="kimetsu"
+                             data-titulo="Kimetsu no Yaiba"
+                             data-genero="Ação, Aventura, Fantasia"
+                             data-sinopse="O novo arco cinematográfico do popular anime chega com batalhas épicas e animação de tirar o fôlego. Venha testemunhar a jornada do caçador de demônios."
+                             data-preco="R$ 38,00"
+                             data-imagem="https://a.storyblok.com/f/178900/1064x1604/ff271919e4/demon-slayer-castelo-infinito-announcement_kv_2x3_ptbr.png/m/filters:quality(95)format(webp)">
+                            <img src="https://a.storyblok.com/f/178900/1064x1604/ff271919e4/demon-slayer-castelo-infinito-announcement_kv_2x3_ptbr.png/m/filters:quality(95)format(webp)" alt="Kimetsu no Yaiba" class="w-full md:w-1/3 h-auto rounded-lg shadow-xl object-cover">
+                            <div class="md:w-2/3 text-center md:text-left">
+                                <h3 class="text-4xl font-bold highlight mb-3">Kimetsu no Yaiba</h3>
+                                <p class="text-gray-400 text-lg mb-4">Ação, Aventura, Fantasia</p>
+                                <p class="text-xl leading-relaxed">
+                                    O novo arco cinematográfico do popular anime chega com batalhas épicas e animação de tirar o fôlego. Venha testemunhar a jornada do caçador de demônios.
+                                </p>
+                                <!-- BOTÃO ATUALIZADO PARA ABRIR O MODAL -->
+                                <button onclick="openModal('kimetsu')" class="mt-6 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                                    Ver Detalhes
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: Como treinar seu Dragão - Liveaction -->
+                        <div class="carousel-item p-8 bg-gray-800 flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8"
+                             data-filme="dragao"
+                             data-titulo="Como treinar seu Dragão - Liveaction"
+                             data-genero="Aventura, Fantasia, Família"
+                             data-sinopse="A emocionante história de Soluço e Banguela ganha vida em uma adaptação live-action com visuais deslumbrantes e muita emoção. Uma aventura inesquecível para toda a família."
+                             data-preco="R$ 42,00"
+                             data-imagem="https://www.universalpics.com.br/tl_files/content/movies/httyd_liveaction/posters/02.jpg">
+                            <img src="https://www.universalpics.com.br/tl_files/content/movies/httyd_liveaction/posters/02.jpg" alt="Como treinar seu Dragão - Liveaction" class="w-full md:w-1/3 h-auto rounded-lg shadow-xl object-cover">
+                            <div class="md:w-2/3 text-center md:text-left">
+                                <h3 class="text-4xl font-bold highlight mb-3">Como treinar seu Dragão - Liveaction</h3>
+                                <p class="text-gray-400 text-lg mb-4">Aventura, Fantasia, Família</p>
+                                <p class="text-xl leading-relaxed">
+                                    A emocionante história de Soluço e Banguela ganha vida em uma adaptação live-action com visuais deslumbrantes e muita emoção.
+                                </p>
+                                <!-- BOTÃO ATUALIZADO PARA ABRIR O MODAL -->
+                                <button onclick="openModal('dragao')" class="mt-6 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                                    Ver Detalhes
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Os caras malvados 2 -->
+                        <div class="carousel-item p-8 bg-gray-800 flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8"
+                             data-filme="malvados"
+                             data-titulo="Os caras malvados 2"
+                             data-genero="Animação, Comédia, Aventura"
+                             data-sinopse="A gangue mais reformada do cinema está de volta para mais confusões hilárias e, quem sabe, mais atos heroicos (ou nem tanto!). Prepare-se para muitas risadas e trapalhadas!"
+                             data-preco="R$ 35,00"
+                             data-imagem="https://ingresso-a.akamaihd.net/prd/img/movie/os-caras-malvados-2/975a67c0-0176-46e2-870d-044f143850e2.webp">
+                            <img src="https://ingresso-a.akamaihd.net/prd/img/movie/os-caras-malvados-2/975a67c0-0176-46e2-870d-044f143850e2.webp" alt="Os caras malvados 2" class="w-full md:w-1/3 h-auto rounded-lg shadow-xl object-cover">
+                            <div class="md:w-2/3 text-center md:text-left">
+                                <h3 class="text-4xl font-bold highlight mb-3">Os caras malvados 2</h3>
+                                <p class="text-gray-400 text-lg mb-4">Animação, Comédia, Aventura</p>
+                                <p class="text-xl leading-relaxed">
+                                    A gangue mais reformada do cinema está de volta para mais confusões hilárias e, quem sabe, mais atos heroicos (ou nem tanto!).
+                                </p>
+                                <!-- BOTÃO ATUALIZADO PARA ABRIR O MODAL -->
+                                <button onclick="openModal('malvados')" class="mt-6 bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                                    Ver Detalhes
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Botões de Navegação Manual (Setas) -->
+                    <button id="prev-btn" class="absolute top-1/2 left-0 transform -translate-y-1/2 bg-black bg-opacity-50 p-3 rounded-full ml-2 hover:bg-opacity-75 transition duration-300 focus:outline-none">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    </button>
+                    <button id="next-btn" class="absolute top-1/2 right-0 transform -translate-y-1/2 bg-black bg-opacity-50 p-3 rounded-full mr-2 hover:bg-opacity-75 transition duration-300 focus:outline-none">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Baldes de Pipoca -->
+        <section id="pipocas" class="py-16 bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center mb-10 text-yellow-400">🍿 Baldes de Pipoca & Combos</h2>
+                
+                <p class="text-center text-xl text-gray-300 mb-12">
+                    Nossas pipocas são preparadas com carinho e os melhores ingredientes. Escolha o seu combo perfeito!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    
+                    <!-- Opção 1: Pipoca Pequena -->
+                    <div class="bg-gray-900 p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <img src="https://thumbs.dreamstime.com/b/baldes-de-pipoca-com-polpa-salgada-caserta-it%C3%A1lia-janeiro-em-um-balde-pl%C3%A1stico-sobre-fundo-amarelo-208618624.jpg" alt="Pipoca Pequena" class="w-full h-48 object-cover mb-4 rounded-lg">
+                        <h3 class="text-2xl font-bold text-white mb-2">Balde Pequeno</h3>
+                        <p class="text-gray-400 mb-4">Ideal para quem quer um lanche rápido. Acompanha refrigerante pequeno.</p>
+                        <p class="text-4xl font-extrabold text-green-400">R$ 25,00</p>
+                    </div>
+
+                    <!-- Opção 2: Pipoca Média (Mais Popular) -->
+                    <div class="bg-red-700 p-6 rounded-xl shadow-2xl transition duration-300 transform hover:scale-[1.02] border-4 border-yellow-400">
+                        <img src="https://i0.wp.com/www.otakupt.com/wp-content/uploads/2025/08/Cinema-City-com-Balde-de-Pipocas-de-Demon-Slayer-Imagem-1.jpg?resize=696%2C870&ssl=1" alt="Pipoca Média" class="w-full h-48 object-cover mb-4 rounded-lg">
+                        <span class="absolute top-0 right-0 -mt-3 -mr-3 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full uppercase shadow-lg transform rotate-6">Mais Pedido!</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Balde Médio (Super Combo)</h3>
+                        <p class="text-gray-200 mb-4">Perfeito para casais ou amigos. Inclui 2 bebidas médias e 1 chocolate. Balde de Pipoca Decorado no tema do filme Kimetsu no Yaiba!</p>
+                        <p class="text-4xl font-extrabold text-yellow-400">R$ 45,00</p>
+                    </div>
+
+                    <!-- Opção 3: Pipoca Grande -->
+                    <div class="bg-gray-900 p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <img src="https://down-br.img.susercontent.com/file/br-11134207-81z1k-meiyftndx2ioaa_tn.webp" alt="Pipoca Grande" class="w-full h-48 object-cover mb-4 rounded-lg">
+                        <h3 class="text-2xl font-bold text-white mb-2">Balde Grande (Família)</h3>
+                        <p class="text-gray-400 mb-4">Para a turma toda. Acompanha 4 bebidas grandes e 2 doces à sua escolha.</p>
+                        <p class="text-4xl font-extrabold text-green-400">R$ 75,00</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção: Trailers -->
+        <section id="trailers" class="py-16 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center mb-10 highlight">📽️ Lançamentos & Trailers</h2>
+                
+                <p class="text-center text-xl text-gray-300 mb-12">
+                    Confira os trailers mais quentes para você já ir preparando a sua visita!
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    
+                    <!-- Trailer 1: Kimetsu no Yaiba -->
+                    <div class="aspect-w-16 aspect-h-9 bg-black rounded-xl overflow-hidden shadow-2xl">
+                        <iframe 
+                            class="w-full h-full" 
+                            src="https://www.youtube.com/embed/KN921po7cEE" 
+                            title="Trailer Kimetsu no Yaiba" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                        <p class="text-center text-gray-400 mt-2">Trailer 1: Kimetsu no Yaiba</p>
+                    </div>
+
+                    <!-- Trailer 2: Os Caras Malvados 2 (URL CORRIGIDO) -->
+                    <div class="aspect-w-16 aspect-h-9 bg-black rounded-xl overflow-hidden shadow-2xl">
+                        <iframe 
+                            class="w-full h-full" 
+                            src="https://www.youtube.com/embed/DccewDgXihs" 
+                            title="Trailer Os Caras Malvados 2" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                        <p class="text-center text-gray-400 mt-2">Trailer 2: Os Caras Malvados 2</p>
+                    </div>
+                    <!-- FIM DO NOVO TRAILER -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE DETALHES DO FILME (Escondido por padrão) -->
+    <div id="movie-modal" class="modal fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-[9999] opacity-0 pointer-events-none">
+        <div class="bg-gray-800 rounded-xl shadow-2xl max-w-xl w-full p-6 transform transition-transform duration-300 scale-95 md:p-8">
+            <div class="flex justify-between items-start mb-4">
+                <h3 id="modal-title" class="text-3xl font-bold highlight">Detalhes do Filme</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white transition duration-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Conteúdo do Modal -->
+            <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6">
+                <!-- Imagem do Pôster -->
+                <img id="modal-image" src="https://placehold.co/150x225/555555/ffffff?text=P%C3%B4ster" alt="Pôster do Filme" class="w-24 h-36 md:w-36 md:h-52 object-cover rounded-lg shadow-lg flex-shrink-0 mx-auto md:mx-0">
+                
+                <div class="flex-grow">
+                    <p class="text-gray-400 mb-2">Gênero: <span id="modal-genre" class="text-white font-medium"></span></p>
+                    <p class="text-gray-300 text-lg mb-4 leading-relaxed"><span id="modal-synopsis"></span></p>
+                    
+                    <!-- Preço e Botão de Compra -->
+                    <div class="mt-4 border-t border-gray-700 pt-4 flex justify-between items-center">
+                        <p class="text-2xl font-extrabold text-yellow-400">
+                            Ingresso: <span id="modal-price" class="text-green-400">R$ 0,00</span>
+                        </p>
+                        <button class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-2 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                            Comprar Agora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- RODAPÉ -->
+    <footer class="bg-black py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Mensagem do Rodapé -->
+            <p class="text-lg text-white font-semibold mb-4">
+                Filmes bons, só aqui no <span class="highlight">Cine Fórum</span>!
+            </p>
+            <p class="text-sm text-gray-400 mb-6">
+                Pipocas deliciosas preparadas com carinho, vem pro <span class="highlight">Cine Fórum</span>!
+            </p>
+
+            <!-- LOGO INSERIDA AQUI (do arquivo de upload) -->
+            <img src="uploaded:Cine Fórum.png-55874a44-c634-4a4c-b8e5-b440857a8ea8" alt="Logo Cine Fórum" class="h-8 w-8 object-contain rounded-full border border-red-600 p-0.5 mx-auto mb-2">
+            
+            <p class="text-xs text-gray-600 mt-6">&copy; 2024 Cine Fórum. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos Filmes (usados no Modal)
+        const movieData = {
+            "kimetsu": {
+                titulo: "Kimetsu no Yaiba",
+                genero: "Ação, Aventura, Fantasia",
+                sinopse: "O novo arco cinematográfico do popular anime chega com batalhas épicas e animação de tirar o fôlego. Venha testemunhar a jornada do caçador de demônios.",
+                preco: "R$ 38,00",
+                imagem: "https://a.storyblok.com/f/178900/1064x1604/ff271919e4/demon-slayer-castelo-infinito-announcement_kv_2x3_ptbr.png/m/filters:quality(95)format(webp)"
+            },
+            "dragao": {
+                titulo: "Como treinar seu Dragão - Liveaction",
+                genero: "Aventura, Fantasia, Família",
+                sinopse: "A emocionante história de Soluço e Banguela ganha vida em uma adaptação live-action com visuais deslumbrantes e muita emoção. Uma aventura inesquecível para toda a família.",
+                preco: "R$ 42,00",
+                imagem: "https://onpoplife.com.br/wp-content/uploads/2025/08/FOTO-CAPA-CERTA-PERFEITA.jpg"
+            },
+            "malvados": {
+                titulo: "Os caras malvados 2",
+                genero: "Animação, Comédia, Aventura",
+                sinopse: "A gangue mais reformada do cinema está de volta para mais confusões hilárias e, quem sabe, mais atos heroicos (ou nem tanto!). Prepare-se para muitas risadas e trapalhadas!",
+                preco: "R$ 35,00",
+                imagem: "https://ingresso-a.akamaihd.net/prd/img/movie/os-caras-malvados-2/975a67c0-0176-46e2-870d-044f143850e2.webp"
+            }
+        };
+
+        // Lógica do Modal
+        const modal = document.getElementById('movie-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalGenre = document.getElementById('modal-genre');
+        const modalSynopsis = document.getElementById('modal-synopsis');
+        const modalPrice = document.getElementById('modal-price');
+        const modalImage = document.getElementById('modal-image');
+
+        /**
+         * Abre o modal com os detalhes do filme.
+         * @param {string} filmeId - O ID do filme (ex: 'kimetsu').
+         */
+        function openModal(filmeId) {
+            const data = movieData[filmeId];
+
+            if (data) {
+                // Preenche o modal com os dados
+                modalTitle.textContent = data.titulo;
+                modalGenre.textContent = data.genero;
+                modalSynopsis.textContent = data.sinopse;
+                modalPrice.textContent = data.preco;
+                modalImage.src = data.imagem;
+
+                // Mostra o modal
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100');
+                document.body.classList.add('modal-open');
+                
+                // Pausa o carrossel quando o modal abre
+                pauseAutoSlide();
+            }
+        }
+
+        /**
+         * Fecha o modal.
+         */
+        function closeModal() {
+            // Esconde o modal
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('modal-open');
+            
+            // Retoma o carrossel após fechar
+            startAutoSlide();
+        }
+
+        // Fechar o modal ao clicar fora dele
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Lógica do Carrossel (Carousel Logic)
+        const container = document.getElementById('carousel-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const items = container.querySelectorAll('.carousel-item');
+        const totalItems = items.length;
+        let currentIndex = 0;
+        let autoSlideInterval;
+        const SLIDE_DURATION = 5000; // 5 segundos para auto-slide
+        const RESUME_DELAY = 3000; // 3 segundos para retomar após interação manual
+        let resumeTimeout;
+
+        /**
+         * Move o carrossel para o slide com o índice especificado.
+         * @param {number} index - O índice do slide de destino.
+         */
+        function moveToSlide(index) {
+            // Ajusta o índice para ser cíclico
+            if (index >= totalItems) {
+                currentIndex = 0;
+            } else if (index < 0) {
+                currentIndex = totalItems - 1;
+            } else {
+                currentIndex = index;
+            }
+
+            // Calcula a posição de scroll. O offsetWidth garante que o scroll seja baseado no tamanho do item.
+            const scrollPosition = currentIndex * container.offsetWidth;
+            
+            // Realiza o scroll suave
+            container.scrollTo({
+                left: scrollPosition,
+                behavior: 'smooth'
+            });
+        }
+
+        /**
+         * Inicia o deslizamento automático do carrossel.
+         */
+        function startAutoSlide() {
+            if (autoSlideInterval) {
+                clearInterval(autoSlideInterval);
+            }
+            autoSlideInterval = setInterval(() => {
+                 // Checa se o modal está aberto, se sim, não desliza
+                if (modal.classList.contains('opacity-100')) {
+                    return; 
+                }
+                moveToSlide(currentIndex + 1);
+            }, SLIDE_DURATION);
+        }
+
+        /**
+         * Pausa o deslizamento automático do carrossel.
+         */
+        function pauseAutoSlide() {
+            clearInterval(autoSlideInterval);
+            if (resumeTimeout) {
+                clearTimeout(resumeTimeout);
+            }
+        }
+
+        /**
+         * Pausa o carrossel na interação do usuário e agenda a retomada automática.
+         */
+        function handleUserInteraction() {
+            pauseAutoSlide();
+            // Agenda a retomada após o delay, mas só se o modal não estiver aberto
+            if (!modal.classList.contains('opacity-100')) {
+                 resumeTimeout = setTimeout(startAutoSlide, RESUME_DELAY);
+            }
+        }
+
+        // Event Listeners para botões manuais
+        prevBtn.addEventListener('click', () => {
+            handleUserInteraction();
+            moveToSlide(currentIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            handleUserInteraction();
+            moveToSlide(currentIndex + 1);
+        });
+
+        // Event Listener para quando o usuário desliza manualmente (Touch/Mouse)
+        container.addEventListener('scroll', () => {
+             // Esta parte garante que, ao final de um scroll manual, o currentIndex seja atualizado
+             // para corresponder ao slide visível.
+             const scrollLeft = container.scrollLeft;
+             const itemWidth = container.offsetWidth;
+             const closestIndex = Math.round(scrollLeft / itemWidth);
+             currentIndex = closestIndex;
+        });
+
+        container.addEventListener('touchstart', handleUserInteraction);
+        container.addEventListener('mousedown', handleUserInteraction);
+
+        // Inicia o carrossel automaticamente quando a página carrega
+        window.onload = () => {
+            startAutoSlide();
+            
+            // Adiciona listener para garantir a responsividade do scroll em resize
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                // Pausa o carrossel enquanto a janela está sendo redimensionada
+                pauseAutoSlide(); 
+                resizeTimer = setTimeout(() => {
+                    // Após o resize, ajusta o scroll para o slide atual
+                    moveToSlide(currentIndex); 
+                    // E retoma o auto-slide
+                    startAutoSlide(); 
+                }, 200);
+            });
+        };
+    </script>
+</body>
+</html>
